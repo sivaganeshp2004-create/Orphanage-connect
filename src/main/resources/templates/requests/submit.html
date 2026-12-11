@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: html_head('Submit an Orphanage')}"></head>
+<body class="bg-light">
+
+<div th:replace="~{fragments/header :: navbar}"></div>
+
+<main class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="card oc-card p-4 p-md-5 shadow-sm">
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <div class="stat-icon bg-teal bg-opacity-10 text-teal">
+                            <i class="bi bi-cloud-arrow-up-fill fs-3"></i>
+                        </div>
+                        <div>
+                            <h2 class="fw-bold text-primary-dark mb-0">Submit Orphanage for Verification</h2>
+                            <p class="text-muted small mb-0">Help us connect donors with authentic Child Care Institutions across Tamil Nadu</p>
+                        </div>
+                    </div>
+
+                    <!-- Transparency Alert -->
+                    <div class="transparency-banner mb-4">
+                        <i class="bi bi-shield-exclamation me-1 text-warning"></i>
+                        <strong>Verification Policy:</strong> All submissions initially receive a <code>PENDING</code> status. Submissions will NOT appear in the public directory until an administrator verifies the registration documents and bank authenticity.
+                    </div>
+
+                    <!-- Alerts -->
+                    <div th:replace="~{fragments/alerts :: alerts}"></div>
+
+                    <form th:action="@{/submit-orphanage}" th:object="${submissionDto}" method="post" enctype="multipart/form-data">
+                        <h5 class="fw-bold text-primary border-bottom pb-2 mb-3">1. Institution &amp; Contact Details</h5>
+                        <div class="row g-3 mb-4">
+                            <!-- Orphanage Name -->
+                            <div class="col-md-8">
+                                <label for="orphanageName" class="form-label small fw-semibold">Orphanage / Home Name *</label>
+                                <input type="text" class="form-control" th:field="*{orphanageName}"
+                                       th:classappend="${#fields.hasErrors('orphanageName')} ? 'is-invalid' : ''"
+                                       id="orphanageName" placeholder="e.g. Anbu Karangal Children Home">
+                                <div class="invalid-feedback" th:errors="*{orphanageName}">Name is required</div>
+                            </div>
+
+                            <!-- District Dropdown -->
+                            <div class="col-md-4">
+                                <label for="district" class="form-label small fw-semibold">District in Tamil Nadu *</label>
+                                <select class="form-select" th:field="*{district}"
+                                        th:classappend="${#fields.hasErrors('district')} ? 'is-invalid' : ''" id="district">
+                                    <option value="">-- Choose District --</option>
+                                    <option th:each="d : ${districts}"
+                                            th:value="${d.displayName}"
+                                            th:text="${d.displayName}">District</option>
+                                </select>
+                                <div class="invalid-feedback" th:errors="*{district}">District is required</div>
+                            </div>
+
+                            <!-- Full Address -->
+                            <div class="col-12">
+                                <label for="address" class="form-label small fw-semibold">Complete Physical Address *</label>
+                                <textarea class="form-control" th:field="*{address}" rows="2"
+                                          th:classappend="${#fields.hasErrors('address')} ? 'is-invalid' : ''"
+                                          id="address" placeholder="Door No, Street Name, Locality, Pincode"></textarea>
+                                <div class="invalid-feedback" th:errors="*{address}">Address is required</div>
+                            </div>
+
+                            <!-- Phone Contact -->
+                            <div class="col-md-6">
+                                <label for="contact" class="form-label small fw-semibold">Contact Phone Number *</label>
+                                <input type="text" class="form-control" th:field="*{contact}"
+                                       th:classappend="${#fields.hasErrors('contact')} ? 'is-invalid' : ''"
+                                       id="contact" placeholder="+91 94441 23456">
+                                <div class="invalid-feedback" th:errors="*{contact}">Phone number is required</div>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="col-md-6">
+                                <label for="email" class="form-label small fw-semibold">Official Email Address (Optional)</label>
+                                <input type="email" class="form-control" th:field="*{email}"
+                                       id="email" placeholder="contact@orphanage.org">
+                            </div>
+
+                            <!-- Description -->
+                            <div class="col-md-9">
+                                <label for="description" class="form-label small fw-semibold">Description &amp; Activities *</label>
+                                <textarea class="form-control" th:field="*{description}" rows="3"
+                                          th:classappend="${#fields.hasErrors('description')} ? 'is-invalid' : ''"
+                                          id="description" placeholder="Describe the mission, programs, and care provided..."></textarea>
+                                <div class="invalid-feedback" th:errors="*{description}">Description is required</div>
+                            </div>
+
+                            <!-- Children Count -->
+                            <div class="col-md-3">
+                                <label for="childrenCount" class="form-label small fw-semibold">Number of Children</label>
+                                <input type="number" class="form-control" th:field="*{childrenCount}"
+                                       th:classappend="${#fields.hasErrors('childrenCount')} ? 'is-invalid' : ''"
+                                       id="childrenCount" placeholder="e.g. 40" min="0">
+                                <div class="invalid-feedback" th:errors="*{childrenCount}">Invalid number</div>
+                            </div>
+                        </div>
+
+                        <h5 class="fw-bold text-primary border-bottom pb-2 mb-3">2. Direct Donation &amp; Banking Details</h5>
+                        <p class="text-muted small">Donors will transfer funds directly to these verified accounts.</p>
+                        <div class="row g-3 mb-4">
+                            <!-- Bank Name -->
+                            <div class="col-md-4">
+                                <label for="bankName" class="form-label small fw-semibold">Bank Name *</label>
+                                <input type="text" class="form-control" th:field="*{bankName}"
+                                       th:classappend="${#fields.hasErrors('bankName')} ? 'is-invalid' : ''"
+                                       id="bankName" placeholder="e.g. State Bank of India">
+                                <div class="invalid-feedback" th:errors="*{bankName}">Bank name is required</div>
+                            </div>
+
+                            <!-- Account Number -->
+                            <div class="col-md-4">
+                                <label for="accountNumber" class="form-label small fw-semibold">Account Number *</label>
+                                <input type="text" class="form-control" th:field="*{accountNumber}"
+                                       th:classappend="${#fields.hasErrors('accountNumber')} ? 'is-invalid' : ''"
+                                       id="accountNumber" placeholder="e.g. 34892100456">
+                                <div class="invalid-feedback" th:errors="*{accountNumber}">Account number is required</div>
+                            </div>
+
+                            <!-- IFSC Code -->
+                            <div class="col-md-4">
+                                <label for="ifscCode" class="form-label small fw-semibold">IFSC Code *</label>
+                                <input type="text" class="form-control" th:field="*{ifscCode}"
+                                       th:classappend="${#fields.hasErrors('ifscCode')} ? 'is-invalid' : ''"
+                                       id="ifscCode" placeholder="e.g. SBIN0001234">
+                                <div class="invalid-feedback" th:errors="*{ifscCode}">IFSC code is required</div>
+                            </div>
+
+                            <!-- Official UPI ID -->
+                            <div class="col-md-6">
+                                <label for="upiId" class="form-label small fw-semibold">Official UPI ID *</label>
+                                <input type="text" class="form-control" th:field="*{upiId}"
+                                       th:classappend="${#fields.hasErrors('upiId')} ? 'is-invalid' : ''"
+                                       id="upiId" placeholder="e.g. orphanage@sbi">
+                                <div class="invalid-feedback" th:errors="*{upiId}">UPI ID is required</div>
+                            </div>
+
+                            <!-- UPI QR Code Upload -->
+                            <div class="col-md-6">
+                                <label for="qrCodeImage" class="form-label small fw-semibold">UPI QR Code Image (JPG, PNG)</label>
+                                <input type="file" class="form-control" id="qrCodeImage" name="qrCodeImage" accept="image/*">
+                                <div class="form-text small">Upload clear QR code image for donor mobile scanning.</div>
+                                <img id="qrCodePreview" src="#" alt="QR Preview"
+                                     class="img-thumbnail mt-2" style="display: none; max-width: 120px;">
+                            </div>
+                        </div>
+
+                        <h5 class="fw-bold text-primary border-bottom pb-2 mb-3">3. Administrative Verification Document</h5>
+                        <p class="text-muted small">Upload government registration certificate, trust deed, or 80G/12A certificate for admin verification. This document is strictly private and kept confidential.</p>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-12">
+                                <label for="supportingDocument" class="form-label small fw-semibold">Supporting Legal Document (PDF, JPG, PNG) *</label>
+                                <input type="file" class="form-control" id="supportingDocument" name="supportingDocument" accept=".pdf,image/*">
+                                <div class="form-text small">Maximum file size: 5 MB. Strictly accessible only to verified administrators.</div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                            <a th:href="@{/dashboard}" class="btn btn-outline-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-oc-teal px-4 py-2">
+                                <i class="bi bi-cloud-arrow-up me-1"></i> Submit for Review
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

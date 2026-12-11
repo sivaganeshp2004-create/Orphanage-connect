@@ -1,0 +1,288 @@
+:root {
+    --oc-primary: #0f2b48;
+    --oc-primary-dark: #0a1c30;
+    --oc-primary-light: #1b4976;
+    --oc-teal: #0d9488;
+    --oc-teal-dark: #0f766e;
+    --oc-teal-light: #14b8a6;
+    --oc-accent: #f59e0b;
+    --oc-bg-light: #f8fafc;
+    --oc-surface: #ffffff;
+    --oc-text-main: #1e293b;
+    --oc-text-muted: #64748b;
+    --oc-border: #e2e8f0;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--oc-bg-light);
+    color: var(--oc-text-main);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+/* Navbar */
+.navbar-custom {
+    background-color: var(--oc-primary);
+    box-shadow: 0 4px 12px rgba(15, 43, 72, 0.15);
+    padding: 0.85rem 1rem;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.35rem;
+    color: #ffffff !important;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.navbar-brand .brand-badge {
+    background-color: var(--oc-teal);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.5rem;
+    border-radius: 9999px;
+    color: #ffffff;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.88) !important;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.5rem 0.85rem !important;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, var(--oc-primary) 0%, #164e63 100%);
+    color: #ffffff;
+    padding: 5rem 1rem 4.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at 80% 20%, rgba(20, 184, 166, 0.2) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.hero-title {
+    font-size: 2.75rem;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.6;
+    max-width: 650px;
+}
+
+/* Custom Buttons */
+.btn-oc-teal {
+    background-color: var(--oc-teal);
+    border-color: var(--oc-teal);
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.65rem 1.4rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.btn-oc-teal:hover {
+    background-color: var(--oc-teal-dark);
+    border-color: var(--oc-teal-dark);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+}
+
+.btn-oc-outline {
+    background-color: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.6rem 1.4rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.btn-oc-outline:hover {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: var(--oc-primary);
+}
+
+.btn-oc-primary {
+    background-color: var(--oc-primary);
+    border-color: var(--oc-primary);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.btn-oc-primary:hover {
+    background-color: var(--oc-primary-light);
+    border-color: var(--oc-primary-light);
+    color: #ffffff;
+}
+
+/* Cards */
+.oc-card {
+    background-color: var(--oc-surface);
+    border: 1px solid var(--oc-border);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: all 0.25s ease;
+}
+
+.oc-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(15, 43, 72, 0.08);
+    border-color: #cbd5e1;
+}
+
+.oc-district-card {
+    background: #ffffff;
+    border: 1px solid var(--oc-border);
+    border-radius: 10px;
+    padding: 1.25rem;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: all 0.2s ease;
+}
+
+.oc-district-card:hover {
+    background: #f1f5f9;
+    border-color: var(--oc-teal);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.1);
+}
+
+/* Badges */
+.badge-verified {
+    background-color: #dcfce7;
+    color: #15803d;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.35rem 0.65rem;
+    border-radius: 9999px;
+    border: 1px solid #bbf7d0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.badge-pending {
+    background-color: #fef9c3;
+    color: #854d0e;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.35rem 0.65rem;
+    border-radius: 9999px;
+    border: 1px solid #fef08a;
+}
+
+.badge-rejected {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.35rem 0.65rem;
+    border-radius: 9999px;
+    border: 1px solid #fecaca;
+}
+
+/* Bank Details Box */
+.donation-box {
+    background: linear-gradient(145deg, #f0fdfa, #f8fafc);
+    border: 1px solid #99f6e4;
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+
+.upi-pill {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: monospace;
+    font-size: 1.05rem;
+}
+
+/* Stat Card */
+.stat-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    border: 1px solid var(--oc-border);
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.stat-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+}
+
+/* Footer */
+.footer-custom {
+    background-color: var(--oc-primary-dark);
+    color: #94a3b8;
+    padding: 4rem 1rem 2rem;
+    font-size: 0.9rem;
+    margin-top: auto;
+}
+
+.footer-custom a {
+    color: #cbd5e1;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer-custom a:hover {
+    color: var(--oc-teal-light);
+}
+
+.footer-title {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 1.25rem;
+}
+
+.transparency-banner {
+    background-color: #fefce8;
+    border-left: 4px solid var(--oc-accent);
+    padding: 1rem 1.25rem;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.95rem;
+    color: #713f12;
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<footer th:fragment="footer" class="footer-custom">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <i class="bi bi-heart-pulse-fill text-danger fs-4"></i>
+                    <span class="fs-5 fw-bold text-white">Orphanage Connect</span>
+                </div>
+                <p class="text-white-50">
+                    A dedicated social-impact platform bridging the gap between benevolent donors and verified, registered orphanages across all 38 districts of Tamil Nadu.
+                </p>
+                <div class="d-flex gap-3 fs-5 mt-3">
+                    <a href="https://github.com" target="_blank" class="text-white-50"><i class="bi bi-github"></i></a>
+                    <a href="https://linkedin.com" target="_blank" class="text-white-50"><i class="bi bi-linkedin"></i></a>
+                    <a href="mailto:contact@orphanageconnect.org" class="text-white-50"><i class="bi bi-envelope-fill"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <h5 class="footer-title">Direct Donation Transparency</h5>
+                <p class="small text-white-50 mb-2">
+                    <i class="bi bi-shield-check text-success me-1"></i>
+                    <strong>100% Direct:</strong> All donations go straight to the orphanage's official bank account or verified UPI ID.
+                </p>
+                <p class="small text-white-50 mb-2">
+                    <i class="bi bi-x-circle text-danger me-1"></i>
+                    <strong>Zero Intermediary:</strong> Orphanage Connect does not process, hold, deduct, or handle financial transactions.
+                </p>
+                <p class="small text-white-50">
+                    <i class="bi bi-patch-check text-info me-1"></i>
+                    <strong>Admin Verification:</strong> Every home is reviewed with supporting trust and registration documents prior to directory listing.
+                </p>
+            </div>
+
+            <div class="col-lg-4 col-md-12">
+                <h5 class="footer-title">Quick Links</h5>
+                <ul class="list-unstyled d-flex flex-column gap-2 small">
+                    <li><a th:href="@{/districts}"><i class="bi bi-chevron-right me-1 text-teal"></i> Select District</a></li>
+                    <li><a th:href="@{/orphanages}"><i class="bi bi-chevron-right me-1 text-teal"></i> Browse Verified Homes</a></li>
+                    <li><a th:href="@{/submit-orphanage}"><i class="bi bi-chevron-right me-1 text-teal"></i> Submit an Orphanage</a></li>
+                    <li><a th:href="@{/about}"><i class="bi bi-chevron-right me-1 text-teal"></i> About Verification Process</a></li>
+                    <li><a th:href="@{/contact}"><i class="bi bi-chevron-right me-1 text-teal"></i> Contact &amp; Support</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <hr class="border-secondary opacity-25 my-4">
+
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small text-white-50">
+            <p class="mb-2 mb-md-0">&copy; 2026 Orphanage Connect. Built with Spring Boot 3 &amp; Thymeleaf for Tamil Nadu social impact.</p>
+            <div>
+                <span class="badge bg-secondary bg-opacity-25 text-white-50">Tamil Nadu Social Welfare Initiative</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JavaScript -->
+    <script th:src="@{/js/main.js}"></script>
+</footer>
+
+</body>
+</html>

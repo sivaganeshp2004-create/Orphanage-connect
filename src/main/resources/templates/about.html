@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: html_head('About Us')}"></head>
+<body>
+
+<div th:replace="~{fragments/header :: navbar}"></div>
+
+<main class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="card oc-card p-4 p-md-5">
+                    <span class="badge bg-teal bg-opacity-10 text-teal fw-semibold px-3 py-2 rounded-pill w-auto align-self-start mb-3">
+                        <i class="bi bi-info-circle me-1"></i> Purpose &amp; Transparency
+                    </span>
+                    <h1 class="fw-bold text-primary-dark mb-4">About Orphanage Connect</h1>
+
+                    <p class="lead text-muted">
+                        Orphanage Connect is a mission-driven digital bridge connecting philanthropic individuals, families, and organizations with legitimate, government-recognized Child Care Institutions and orphanages across all 38 districts of Tamil Nadu.
+                    </p>
+
+                    <hr class="my-4">
+
+                    <h4 class="fw-bold text-dark mt-2 mb-3">Our Core Objectives</h4>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <div class="p-3 bg-light rounded-3 border h-100">
+                                <h6 class="fw-bold text-teal"><i class="bi bi-shield-check me-2"></i> Rigorous Administrative Vetting</h6>
+                                <p class="text-muted small mb-0">Every institution submitted to our directory must provide valid registration credentials, trust deeds, and administrative verification before being approved.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 bg-light rounded-3 border h-100">
+                                <h6 class="fw-bold text-teal"><i class="bi bi-wallet2 me-2"></i> Zero Intermediary Policy</h6>
+                                <p class="text-muted small mb-0">We never handle or process donor funds. Donors make contributions directly to the institution's official bank account or UPI address.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 bg-light rounded-3 border h-100">
+                                <h6 class="fw-bold text-teal"><i class="bi bi-geo-alt-fill me-2"></i> Comprehensive District Coverage</h6>
+                                <p class="text-muted small mb-0">From Chennai, Coimbatore, and Madurai to rural agrarian districts, we help donors discover verified institutions in their own locality.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 bg-light rounded-3 border h-100">
+                                <h6 class="fw-bold text-teal"><i class="bi bi-eye-fill me-2"></i> Radical Transparency</h6>
+                                <p class="text-muted small mb-0">We clearly distinguish verified public institutions from pending community requests, ensuring public directory integrity.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 class="fw-bold text-dark mt-2 mb-3">Verification Process</h4>
+                    <ol class="text-muted d-flex flex-column gap-2 ps-3">
+                        <li><strong>Submission:</strong> A registered volunteer or orphanage representative submits full details, photos, and legal proof.</li>
+                        <li><strong>Document Audit:</strong> Administrators inspect uploaded registration certificates, contact records, and physical address.</li>
+                        <li><strong>Direct Verification:</strong> Phone confirmations and verification of bank account IFSC/UPI matching the institution trust.</li>
+                        <li><strong>Public Publishing:</strong> Only upon complete administrative sign-off is the orphanage published to the public directory.</li>
+                    </ol>
+
+                    <div class="mt-4 pt-3 text-center">
+                        <a th:href="@{/districts}" class="btn btn-oc-teal me-2"><i class="bi bi-geo-alt me-1"></i> Explore Districts</a>
+                        <a th:href="@{/contact}" class="btn btn-outline-secondary">Contact Administration</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

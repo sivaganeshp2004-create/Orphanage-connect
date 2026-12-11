@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: html_head('Contact & Support')}"></head>
+<body>
+
+<div th:replace="~{fragments/header :: navbar}"></div>
+
+<main class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card oc-card p-4 p-md-5">
+                    <h2 class="fw-bold text-primary-dark mb-2">Contact &amp; Grievance Support</h2>
+                    <p class="text-muted mb-4">Have an inquiry regarding an orphanage listing, verification status, or technical support? Reach out to our coordination team.</p>
+
+                    <div class="row g-4 mb-4">
+                        <div class="col-sm-6">
+                            <div class="p-3 bg-light rounded-3 border">
+                                <i class="bi bi-envelope-fill text-teal fs-4 mb-2 d-block"></i>
+                                <h6 class="fw-bold">Email Inquiries</h6>
+                                <p class="text-muted small mb-0">contact@orphanageconnect.org</p>
+                                <p class="text-muted small mb-0">verification@orphanageconnect.org</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="p-3 bg-light rounded-3 border">
+                                <i class="bi bi-geo-alt-fill text-danger fs-4 mb-2 d-block"></i>
+                                <h6 class="fw-bold">Regional Coordination</h6>
+                                <p class="text-muted small mb-0">Chennai Social Initiative Hub</p>
+                                <p class="text-muted small mb-0">Tamil Nadu, India</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="transparency-banner mb-4">
+                        <strong>Reporting an Inaccuracy:</strong> If you suspect any information, UPI ID, or bank detail on an approved listing is out of date or requires revision, please email our verification desk with the Orphanage ID and supporting details.
+                    </div>
+
+                    <div class="text-center pt-2">
+                        <a th:href="@{/orphanages}" class="btn btn-oc-teal"><i class="bi bi-search me-1"></i> Browse Verified Directory</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

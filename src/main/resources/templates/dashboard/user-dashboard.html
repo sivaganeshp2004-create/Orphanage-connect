@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: html_head('User Dashboard')}"></head>
+<body class="bg-light">
+
+<div th:replace="~{fragments/header :: navbar}"></div>
+
+<main class="py-5">
+    <div class="container">
+        <!-- Welcome Banner -->
+        <div class="p-4 p-md-5 mb-4 bg-white rounded-4 border shadow-sm">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <span class="badge bg-teal bg-opacity-10 text-teal fw-semibold px-3 py-2 rounded-pill mb-2">
+                        <i class="bi bi-person-check-fill me-1"></i> Registered User Portal
+                    </span>
+                    <h2 class="fw-bold text-primary-dark mb-2">
+                        Welcome back, <span th:text="${currentUser != null ? currentUser.fullName : 'Donor'}">User</span>!
+                    </h2>
+                    <p class="text-muted mb-0">
+                        Explore verified orphanages by Tamil Nadu district, make direct donations, or submit new child care institutions for administrative review.
+                    </p>
+                </div>
+                <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                    <a th:href="@{/submit-orphanage}" class="btn btn-oc-teal">
+                        <i class="bi bi-plus-circle me-1"></i> Submit Orphanage
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alerts -->
+        <div th:replace="~{fragments/alerts :: alerts}"></div>
+
+        <!-- Action Grid -->
+        <div class="row g-4 mb-5">
+            <!-- District Selection Action -->
+            <div class="col-md-6 col-lg-3">
+                <a th:href="@{/districts}" class="card oc-card h-100 text-decoration-none p-4">
+                    <div class="stat-icon bg-primary bg-opacity-10 text-primary mb-3">
+                        <i class="bi bi-geo-alt-fill fs-3"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-1">Select District</h5>
+                    <p class="text-muted small mb-0">Explore orphanages across all 38 districts of Tamil Nadu.</p>
+                </a>
+            </div>
+
+            <!-- Browse All Orphanages -->
+            <div class="col-md-6 col-lg-3">
+                <a th:href="@{/orphanages}" class="card oc-card h-100 text-decoration-none p-4">
+                    <div class="stat-icon bg-teal bg-opacity-10 text-teal mb-3">
+                        <i class="bi bi-building fs-3"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-1">Browse Listings</h5>
+                    <p class="text-muted small mb-0">Search all verified homes, view UPI QR codes and bank details.</p>
+                </a>
+            </div>
+
+            <!-- Submit an Orphanage -->
+            <div class="col-md-6 col-lg-3">
+                <a th:href="@{/submit-orphanage}" class="card oc-card h-100 text-decoration-none p-4">
+                    <div class="stat-icon bg-warning bg-opacity-10 text-warning mb-3">
+                        <i class="bi bi-cloud-arrow-up-fill fs-3"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-1">Submit Orphanage</h5>
+                    <p class="text-muted small mb-0">Submit a new orphanage with supporting verification documents.</p>
+                </a>
+            </div>
+
+            <!-- My Requests -->
+            <div class="col-md-6 col-lg-3">
+                <a th:href="@{/my-requests}" class="card oc-card h-100 text-decoration-none p-4">
+                    <div class="stat-icon bg-info bg-opacity-10 text-info mb-3">
+                        <i class="bi bi-clock-history fs-3"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-1">My Requests</h5>
+                    <p class="text-muted small mb-0">
+                        Track approval status for your submissions (<span class="fw-bold" th:text="${requestCount != null ? requestCount : 0}">0</span>).
+                    </p>
+                </a>
+            </div>
+        </div>
+
+        <!-- Recent Submissions Overview -->
+        <div class="card oc-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold text-dark mb-0"><i class="bi bi-list-task me-2 text-teal"></i> Your Recent Submissions</h5>
+                <a th:href="@{/my-requests}" class="btn btn-outline-secondary btn-sm">View All Requests</a>
+            </div>
+
+            <div class="table-responsive" th:if="${userRequests != null and !userRequests.isEmpty()}">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Orphanage Name</th>
+                            <th>District</th>
+                            <th>Submitted On</th>
+                            <th>Status</th>
+                            <th>Rejection Reason</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="req : ${userRequests}">
+                            <td class="fw-semibold text-dark" th:text="${req.orphanageName}">Name</td>
+                            <td th:text="${req.district}">District</td>
+                            <td class="text-muted small" th:text="${#temporals.format(req.submittedAt, 'dd MMM yyyy, HH:mm')}">Date</td>
+                            <td>
+                                <span th:if="${req.status.name() == 'PENDING'}" class="badge-pending">
+                                    <i class="bi bi-hourglass-split"></i> Pending Review
+                                </span>
+                                <span th:if="${req.status.name() == 'APPROVED'}" class="badge-verified">
+                                    <i class="bi bi-check-circle-fill"></i> Approved
+                                </span>
+                                <span th:if="${req.status.name() == 'REJECTED'}" class="badge-rejected">
+                                    <i class="bi bi-x-circle-fill"></i> Rejected
+                                </span>
+                            </td>
+                            <td>
+                                <span th:if="${req.rejectionReason != null}" class="text-danger small" th:text="${req.rejectionReason}">Reason</span>
+                                <span th:if="${req.rejectionReason == null}" class="text-muted small">—</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="text-center py-4 text-muted" th:if="${userRequests == null or userRequests.isEmpty()}">
+                <i class="bi bi-inbox fs-2 text-muted mb-2 d-block"></i>
+                <p class="mb-1">You haven't submitted any orphanage listings yet.</p>
+                <a th:href="@{/submit-orphanage}" class="btn btn-sm btn-oc-teal mt-2">Submit an Orphanage Listing</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>
